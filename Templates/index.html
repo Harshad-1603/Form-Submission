@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Service | Book Your Appointment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            background-color: #fff;
+        }
+        
+        /* Left side - BMW branding */
+        .brand-section {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(145deg, #003c6c 0%, #002b4e 100%);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .brand-section::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+        
+        .brand-section::after {
+            content: "";
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+        }
+        
+        .logo {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo svg {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        }
+        
+        .brand-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.2;
+        }
+        
+        .brand-title span {
+            color: #4da6ff;
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .features {
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+        
+        .feature-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .feature-text p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+        
+        .bmw-badge {
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            margin-top: 60px;
+        }
+        
+        .bmw-badge .circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .bmw-badge .circle span {
+            color: #003c6c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .bmw-badge p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Right side - Service form */
+        .form-section {
+            flex: 1.3;
+            min-width: 400px;
+            padding: 50px 40px;
+            background: #fff;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            font-size: 1.8rem;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        
+        .form-header p {
+            color: #777;
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 0.9rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #003c6c;
+            box-shadow: 0 0 0 3px rgba(0, 60, 108, 0.1);
+        }
+        
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 5px;
+        }
+        
+        .service-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            border-color: #003c6c;
+            background: #f5f9ff;
+        }
+        
+        .service-card.selected {
+            border-color: #003c6c;
+            background: #e8f0fe;
+        }
+        
+        .service-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .service-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .service-card p {
+            font-size: 0.8rem;
+            color: #777;
+        }
+        
+        .datetime-picker {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .datetime-picker select {
+            flex: 1;
+        }
+        
+        .btn {
+            background: #003c6c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+        
+        .btn:hover {
+            background: #002b4e;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 60, 108, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #003c6c;
+            color: #003c6c;
+            margin-top: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background: #003c6c;
+            color: white;
+        }
+        
+        .note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        .note a {
+            color: #003c6c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .service-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Brand Section -->
+        <div class="brand-section">
+            <div class="logo">
+               <img src="../static/BMW.png" alt="BMW Logo" style = "width: 100px; height: 100px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));">
+            </div>
+            
+            <div class="brand-title">
+                BMW Service
+                <p style="font-size: 0.9rem; color: #4da6ff; font-weight: 500;">HARSHAD MOTORS</p>
+                <span>PREMIUM CARE FOR YOUR MACHINE</span>
+            </div>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <div class="feature-text">
+                        <h4>Certified Technicians</h4>
+                        <p>BMW-trained experts for your vehicle</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">⏱️</div>
+                    <div class="feature-text">
+                        <h4>Express Service</h4>
+                        <p>Most services completed within 2 hours</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="bmw-badge">
+                <div class="circle">
+                    <span>M</span>
+                </div>
+                <div>
+                    <p>BMW Service Centers</p>
+                    <p style="font-size: 0.8rem;">Worldwide network</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Form Section -->
+        <div class="form-section">
+            <div class="form-header">
+                <h2>Schedule Your Service</h2>
+                <p>Fill in your details and we'll confirm your appointment</p>
+            </div>
+            
+            <form id="serviceForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" placeholder="Harshad" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Subramaniyam">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" placeholder="harsh.subbu@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" placeholder="+1 234 567 890" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Vehicle Model *</label>
+                    <select required>
+                        <option value="">Select your BMW model</option>
+                        <option>3 Series</option>
+                        <option>5 Series</option>
+                        <option>7 Series</option>
+                        <option>X3</option>
+                        <option>X5</option>
+                        <option>X7</option>
+                        <option>M3</option>
+                        <option>M5</option>
+                        <option>i4</option>
+                        <option>iX</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Service Type *</label>
+                    <div class="service-options">
+                        <div class="service-card" onclick="selectService(this, 'Oil Change')">
+                            <div class="service-icon">🛢️</div>
+                            <h4>Oil Change</h4>
+                            <p>Engine oil & filter</p>
+                        </div>
+                        <div class="service-card" onclick="selectService(this, 'Brake Service')">
+                            <div class="service-icon">🛞</div>
+                            <h4>Brake Service</h4>
+                            <p>Pads, rotors, fluid</p>
+                        </div>
+                        <div class="service-card" onclick="selectService(this, 'Inspection')">
+                            <div class="service-icon">🔍</div>
+                            <h4>Inspection</h4>
+                            <p>Multi-point check</p>
+                        </div>
+                        <div class="service-card" onclick="selectService(this, 'Tire Service')">
+                            <div class="service-icon">⚙️</div>
+                            <h4>Tire Service</h4>
+                            <p>Rotation, balance, new</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedService" name="service">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preferred Date *</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time</label>
+                        <select>
+                            <option>Morning (8AM - 12PM)</option>
+                            <option>Afternoon (12PM - 4PM)</option>
+                            <option>Evening (4PM - 8PM)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Special Requests</label>
+                    <textarea rows="3" placeholder="Any specific concerns or requests..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Schedule Appointment</button>
+                <button type="button" class="btn btn-secondary">Request Call Back</button>
+            </form>
+            
+            <div class="note">
+                By scheduling, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function selectService(element, serviceName) {
+            // Remove selected class from all service cards
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked card
+            element.classList.add('selected');
+            
+            // Set hidden input value
+            document.getElementById('selectedService').value = serviceName;
+        }
+        
+        // Form submission
+        document.getElementById('serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your service appointment has been requested. We will confirm shortly.');
+            // In a real implementation, you'd send this data to a server
+        });
+    </script>
+</body>
+</html>
